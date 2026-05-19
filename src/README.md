@@ -1,7 +1,7 @@
 # Assignment 4 – Graph Traversal and Representation System
 
 ## Student Information
-- Name: Your Name
+- Name: Danial Nurgali
 - Course: Algorithms and Data Structures
 - Language: Java
 
