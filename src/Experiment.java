@@ -23,6 +23,17 @@ public class Experiment {
 
         System.out.println("DFS Time: " +
                 (endDfs - startDfs) + " ns");
+
+        System.out.println("\nDIJKSTRA:");
+
+        long startDijkstra = System.nanoTime();
+
+        g.dijkstra(0);
+
+        long endDijkstra = System.nanoTime();
+
+        System.out.println("Dijkstra Time: " +
+                (endDijkstra - startDijkstra) + " ns");
     }
 
     public void printResults() {

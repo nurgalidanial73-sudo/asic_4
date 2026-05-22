@@ -2,7 +2,7 @@ import java.util.*;
 
 public class Graph {
 
-    private Map<Integer, List<Integer>> adjacencyList;
+    private Map<Integer, List<Edge>> adjacencyList;
 
     public Graph() {
         adjacencyList = new HashMap<>();
@@ -12,12 +12,16 @@ public class Graph {
         adjacencyList.putIfAbsent(v.getId(), new ArrayList<>());
     }
 
-    public void addEdge(int from, int to) {
+    public void addEdge(int from, int to, int weight) {
 
-        adjacencyList.get(from).add(to);
+        Vertex source = new Vertex(from);
+        Vertex destination = new Vertex(to);
 
-        // undirected graph
-        adjacencyList.get(to).add(from);
+        adjacencyList.get(from)
+                .add(new Edge(source, destination, weight));
+
+        adjacencyList.get(to)
+                .add(new Edge(destination, source, weight));
     }
 
     public void printGraph() {
@@ -26,15 +30,19 @@ public class Graph {
 
             System.out.print(vertex + " -> ");
 
-            for (Integer neighbor : adjacencyList.get(vertex)) {
-                System.out.print(neighbor + " ");
+            for (Edge edge : adjacencyList.get(vertex)) {
+
+                System.out.print(
+                        edge.getDestination().getId()
+                                + "(w:"
+                                + edge.getWeight()
+                                + ") ");
             }
 
             System.out.println();
         }
     }
 
-    // BFS
     public void bfs(int start) {
 
         Set<Integer> visited = new HashSet<>();
@@ -49,7 +57,10 @@ public class Graph {
 
             System.out.print(current + " ");
 
-            for (int neighbor : adjacencyList.get(current)) {
+            for (Edge edge : adjacencyList.get(current)) {
+
+                int neighbor =
+                        edge.getDestination().getId();
 
                 if (!visited.contains(neighbor)) {
 
@@ -62,7 +73,6 @@ public class Graph {
         System.out.println();
     }
 
-    // DFS
     public void dfs(int start) {
 
         Set<Integer> visited = new HashSet<>();
@@ -72,17 +82,88 @@ public class Graph {
         System.out.println();
     }
 
-    private void dfsHelper(int current, Set<Integer> visited) {
+    private void dfsHelper(int current,
+                           Set<Integer> visited) {
 
         visited.add(current);
 
         System.out.print(current + " ");
 
-        for (int neighbor : adjacencyList.get(current)) {
+        for (Edge edge : adjacencyList.get(current)) {
+
+            int neighbor =
+                    edge.getDestination().getId();
 
             if (!visited.contains(neighbor)) {
+
                 dfsHelper(neighbor, visited);
             }
         }
+    }
+
+    public void dijkstra(int start) {
+
+        int size = adjacencyList.size();
+
+        int[] distance = new int[size];
+        boolean[] visited = new boolean[size];
+
+        Arrays.fill(distance, Integer.MAX_VALUE);
+
+        distance[start] = 0;
+
+        for (int i = 0; i < size - 1; i++) {
+
+            int current = getMinDistanceVertex(distance, visited);
+
+            visited[current] = true;
+
+            for (Edge edge : adjacencyList.get(current)) {
+
+                int neighbor =
+                        edge.getDestination().getId();
+
+                int weight = edge.getWeight();
+
+                if (!visited[neighbor]
+                        && distance[current] != Integer.MAX_VALUE
+                        && distance[current] + weight < distance[neighbor]) {
+
+                    distance[neighbor] =
+                            distance[current] + weight;
+                }
+            }
+        }
+
+        System.out.println("\nDijkstra Results:");
+
+        for (int i = 0; i < size; i++) {
+
+            System.out.println(
+                    "From "
+                            + start
+                            + " to "
+                            + i
+                            + " = "
+                            + distance[i]);
+        }
+    }
+
+    private int getMinDistanceVertex(int[] distance,
+                                     boolean[] visited) {
+
+        int min = Integer.MAX_VALUE;
+        int minIndex = -1;
+
+        for (int i = 0; i < distance.length; i++) {
+
+            if (!visited[i] && distance[i] < min) {
+
+                min = distance[i];
+                minIndex = i;
+            }
+        }
+
+        return minIndex;
     }
 }

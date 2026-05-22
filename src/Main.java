@@ -29,14 +29,13 @@ public class Main {
 
         Graph graph = new Graph();
 
-        // vertices
         for (int i = 0; i < size; i++) {
             graph.addVertex(new Vertex(i));
         }
 
-        // edges
         for (int i = 0; i < size - 1; i++) {
-            graph.addEdge(i, i + 1);
+
+            graph.addEdge(i, i + 1, (i + 1) * 2);
         }
 
         return graph;

@@ -284,3 +284,147 @@ assignment3-graphs/
 # Conclusion
 
 This project demonstrates graph representation and traversal using BFS and DFS algorithms in Java. The experiments show that both algorithms are efficient and suitable for different types of graph problems depending on the required traversal behavior.
+
+---
+
+# Bonus Task – Dijkstra’s Algorithm (Shortest Path)
+
+## Overview
+
+As an additional task, the project was extended with Dijkstra’s Algorithm to find the shortest path from one vertex to all other vertices in a weighted graph.
+
+The graph structure was modified to support edge weights, and the traversal system was expanded with shortest path calculation functionality.
+
+---
+
+# Weighted Graph
+
+A weighted graph is a graph where each edge has a numerical value called a weight.
+
+Example:
+
+```text
+0 -> 1 (weight 4)
+1 -> 2 (weight 7)
+```
+
+The weight may represent:
+- distance
+- cost
+- time
+- network latency
+
+---
+
+# Changes Made to the Project
+
+## Edge Class Extension
+
+The `Edge` class was updated to include:
+
+```java
+private int weight;
+```
+
+This field stores the weight of each connection between vertices.
+
+---
+
+## Graph Structure Update
+
+The adjacency list was modified from:
+
+```java
+Map<Integer, List<Integer>>
+```
+
+to:
+
+```java
+Map<Integer, List<Edge>>
+```
+
+This allows the graph to store weighted edges instead of only neighboring vertices.
+
+---
+
+# Dijkstra’s Algorithm
+
+## Purpose
+
+Dijkstra’s Algorithm finds the shortest path from a starting vertex to every other vertex in the graph.
+
+The algorithm works only with graphs that contain non-negative edge weights.
+
+---
+
+## Step-by-Step Explanation
+
+1. Set the starting vertex distance to 0
+2. Set all other distances to infinity
+3. Select the unvisited vertex with the smallest distance
+4. Update distances to neighboring vertices
+5. Mark the current vertex as visited
+6. Repeat until all vertices are processed
+
+---
+
+## Relaxation Process
+
+The algorithm uses a process called relaxation.
+
+Relaxation means:
+- checking whether a shorter path exists
+- updating the distance if a better path is found
+
+Example:
+
+```text
+Current distance to vertex 3 = 15
+New possible distance = 10
+Distance is updated to 10
+```
+
+---
+
+# Dijkstra Time Complexity
+
+Since this implementation uses loops instead of a priority queue, the time complexity is:
+
+:contentReference[oaicite:0]{index=0}
+
+Where:
+- V = number of vertices
+
+---
+
+# Difference Between BFS and Dijkstra
+
+| BFS | Dijkstra |
+|---|---|
+| Works on unweighted graphs | Works on weighted graphs |
+| Finds shortest path by edges count | Finds shortest path by total weight |
+| Uses queue | Uses minimum distance search |
+
+---
+
+# Dijkstra Output Example
+
+```text
+Dijkstra Results:
+
+From 0 to 0 = 0
+From 0 to 1 = 2
+From 0 to 2 = 6
+From 0 to 3 = 12
+```
+
+This output shows the minimum distance from the starting vertex to all other vertices.
+
+---
+
+# Bonus Task Reflection
+
+By implementing Dijkstra’s Algorithm, I learned how weighted graphs differ from regular graphs and how shortest path algorithms work. I also understood the importance of edge weights and distance relaxation in pathfinding problems.
+
+This bonus task helped me improve my understanding of graph algorithms and extend the original graph traversal system with more advanced functionality.
